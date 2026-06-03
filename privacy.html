@@ -82,38 +82,50 @@
   <div class="container">
     <div class="badge">PRIVACY POLICY</div>
     <h1>ULTRAS</h1>
-    <p class="meta">Last updated: April 16, 2026</p>
+    <p class="meta">Last updated: June 3, 2026</p>
 
     <h2>1. Overview</h2>
-    <p>Ultras is a mobile application that lets football fans rate player performances after matches. This Privacy Policy explains what information we collect, how we use it, and your rights regarding that information.</p>
+    <p>Ultras is a mobile application that lets football fans rate player performances after matches, track their personal rating history, and engage with other fans through comments and social features. This Privacy Policy explains what information we collect, how we use it, and your rights regarding that information.</p>
     <p>By using Ultras, you agree to the practices described in this policy.</p>
 
     <h2>2. Information We Collect</h2>
     <p><strong style="color:#f0f0e8;">Account information</strong> — When you create an account, we collect your email address and a password, stored securely via Supabase Auth.</p>
+    <p><strong style="color:#f0f0e8;">Username</strong> — You choose a username during onboarding. Your username is visible to other users of the app in comments and social features.</p>
+    <p><strong style="color:#f0f0e8;">Profile picture</strong> — You may optionally upload a profile picture. If provided, it is stored via Supabase Storage and visible to other users of the app.</p>
     <p><strong style="color:#f0f0e8;">Profile preferences</strong> — During onboarding, you select your favourite club, nation, and the competitions you follow. This determines your Fan or Rival status when you rate players.</p>
-    <p><strong style="color:#f0f0e8;">Ratings</strong> — When you rate a player, we store your numeric rating (1–10), the associated match and player identifiers, your user ID, and whether your rating counted as a Fan or Rival rating.</p>
+    <p><strong style="color:#f0f0e8;">Ratings</strong> — When you rate a player, we store your numeric rating (1–10), the associated match and player identifiers, your user ID, and whether your rating counted as a Fan or Rival rating. Your individual rating is never shown to other users — only aggregated averages are displayed.</p>
+    <p><strong style="color:#f0f0e8;">Comments</strong> — If you leave a comment on a player rating, that comment is stored under your username and is visible to all users of the app.</p>
+    <p><strong style="color:#f0f0e8;">Friends</strong> — If you use the friends feature, your username is visible to users you add or who send you a friend request.</p>
+    <p><strong style="color:#f0f0e8;">Subscription information</strong> — If you purchase an Ultras Pro subscription, your purchase is processed by Apple. We receive confirmation of your subscription status via RevenueCat. We do not receive or store your full payment details, card numbers, or billing address.</p>
     <p><strong style="color:#f0f0e8;">Usage analytics</strong> — We use Mixpanel to collect anonymised usage data, including which screens you visit, which matches you interact with, and events like rating submissions and onboarding completion.</p>
+    <p><strong style="color:#f0f0e8;">Content reports</strong> — If you report a comment, we store the report including your user ID and the reported content to allow us to review and take action.</p>
 
     <p><strong style="color:#f0f0e8;">We do not collect:</strong></p>
     <ul>
       <li>Your real name</li>
       <li>Your location or GPS data</li>
       <li>Your contacts or address book</li>
-      <li>Payment or financial information</li>
     </ul>
 
+    <p>We do not track you across other apps or websites.</p>
+
     <h2>3. How We Use Your Information</h2>
-    <p>We use your information to provide and operate Ultras, display aggregated Fan and Rival ratings after you submit your own, determine Fan vs. Rival status based on your selected club, and analyse usage patterns to improve the product.</p>
+    <p>We use your information to provide and operate Ultras, display aggregated Fan and Rival ratings after you submit your own, determine Fan vs. Rival status based on your selected club, display comments under your username, manage your subscription and unlock paid features, review content reports and enforce community rules, and analyse usage patterns to improve the product.</p>
     <p>We do not sell your personal information. We do not use it for advertising.</p>
 
-    <h2>4. How We Share Your Information</h2>
+    <h2>4. User-Generated Content</h2>
+    <p>Comments you post are public within the app and visible to all users under your chosen username. You are responsible for the content you post. We reserve the right to remove content that violates our community rules.</p>
+    <p>Other users may report your comments. If a report is submitted, our team will review it. If you receive multiple valid reports, your account may be restricted or removed.</p>
+    <p>You may block other users. Blocked users will not be able to see your comments or interact with you within the app.</p>
+
+    <h2>5. How We Share Your Information</h2>
     <p>Your individual rating is never shown to other users. What others see is the average across all Fans and all Rivals — your specific score is never attributed to you.</p>
     <p>We share data only with the following service providers:</p>
     <table>
       <tr><th>Provider</th><th>Purpose</th><th>Privacy Policy</th></tr>
       <tr>
         <td>Supabase</td>
-        <td>Database and authentication</td>
+        <td>Database, authentication, and file storage</td>
         <td><a href="https://supabase.com/privacy">supabase.com/privacy</a></td>
       </tr>
       <tr>
@@ -126,24 +138,38 @@
         <td>Match and player data (read-only)</td>
         <td><a href="https://api-sports.io">api-sports.io</a></td>
       </tr>
+      <tr>
+        <td>RevenueCat</td>
+        <td>Subscription management</td>
+        <td><a href="https://www.revenuecat.com/privacy">revenuecat.com/privacy</a></td>
+      </tr>
+      <tr>
+        <td>Apple</td>
+        <td>Payment processing (iOS subscriptions)</td>
+        <td><a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a></td>
+      </tr>
     </table>
 
-    <h2>5. Data Retention</h2>
-    <p>Account data is retained for as long as your account is active. You can request deletion at any time. Ratings are permanent once submitted — they form part of aggregated community data. Analytics data is retained per Mixpanel's standard policies.</p>
+    <h2>6. Data Retention</h2>
+    <p>Account data is retained for as long as your account is active. Ratings form part of aggregated community data and are retained after account deletion in anonymised form only. Comments are deleted when you delete your account. Analytics data is retained per Mixpanel's standard policies.</p>
 
-    <h2>6. Data Security</h2>
-    <p>Passwords are never stored in plain text — authentication is handled by Supabase Auth. All data is transmitted over HTTPS. Database access is restricted by Supabase Row Level Security policies.</p>
+    <h2>7. Account Deletion</h2>
+    <p>You can delete your account at any time from within the app. Deleting your account permanently removes your profile, username, profile picture, individual rating history, and comments. Aggregated community statistics derived from your ratings (e.g. a player's average score) are not personally identifiable and may be retained.</p>
+    <p>To delete your account, go to <strong style="color:#f0f0e8;">Profile → Settings → Delete Account</strong> in the app, or contact us at <a href="mailto:abdoubeshoy@gmail.com">abdoubeshoy@gmail.com</a>.</p>
 
-    <h2>7. Children's Privacy</h2>
+    <h2>8. Data Security</h2>
+    <p>Passwords are never stored in plain text — authentication is handled by Supabase Auth. All data is transmitted over HTTPS. Database access is restricted by Supabase Row Level Security policies. Profile pictures are stored in a private Supabase Storage bucket accessible only to authenticated users.</p>
+
+    <h2>9. Children's Privacy</h2>
     <p>Ultras is not directed at children under 13 (or under 16 in the EU). We do not knowingly collect personal information from children. If you believe a child has provided us with information, contact us and we will delete it.</p>
 
-    <h2>8. Your Rights</h2>
-    <p>Depending on where you live, you may have the right to access, delete, or correct the personal data we hold about you. To exercise any of these rights, contact us at <a href="mailto:abdoubeshoy@gmail.com">abdoubeshoy@gmail.com</a>.</p>
+    <h2>10. Your Rights</h2>
+    <p>Depending on where you live, you may have the right to access, delete, or correct the personal data we hold about you. To exercise any of these rights, contact us at <a href="mailto:abdoubeshoy@gmail.com">abdoubeshoy@gmail.com</a> or use the in-app account deletion option described above.</p>
 
-    <h2>9. Changes to This Policy</h2>
+    <h2>11. Changes to This Policy</h2>
     <p>We may update this policy from time to time. When we do, we will update the date at the top of this page. Continued use of the app after changes are posted constitutes acceptance of the updated policy.</p>
 
-    <h2>10. Contact</h2>
+    <h2>12. Contact</h2>
     <p>Email: <a href="mailto:abdoubeshoy@gmail.com">abdoubeshoy@gmail.com</a></p>
 
     <hr class="divider" />
