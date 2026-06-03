@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy – Ultras</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      background: #0a0f0a;
+      color: #f0f0e8;
+      line-height: 1.7;
+      padding: 48px 24px 80px;
+    }
+    .container { max-width: 720px; margin: 0 auto; }
+    .badge {
+      display: inline-block;
+      border: 1px solid #c9a84c;
+      color: #c9a84c;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      color: #f0f0e8;
+      margin-bottom: 8px;
+    }
+    .meta {
+      font-size: 13px;
+      color: #6b7a6b;
+      margin-bottom: 48px;
+      letter-spacing: 1px;
+    }
+    h2 {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: #c9a84c;
+      margin: 40px 0 14px;
+      text-transform: uppercase;
+    }
+    p { color: #c8c8c0; margin-bottom: 14px; font-size: 15px; }
+    ul { padding-left: 20px; margin-bottom: 14px; }
+    li { color: #c8c8c0; font-size: 15px; margin-bottom: 6px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+    th {
+      text-align: left;
+      padding: 10px 14px;
+      background: #111a11;
+      color: #6b7a6b;
+      font-size: 11px;
+      letter-spacing: 2px;
+      border-bottom: 1px solid #1e2e1e;
+    }
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #1e2e1e;
+      color: #c8c8c0;
+    }
+    a { color: #c9a84c; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .divider {
+      border: none;
+      border-top: 1px solid #1e2e1e;
+      margin: 40px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="badge">PRIVACY POLICY</div>
+    <h1>ULTRAS</h1>
+    <p class="meta">Last updated: April 16, 2026</p>
+
+    <h2>1. Overview</h2>
+    <p>Ultras is a mobile application that lets football fans rate player performances after matches. This Privacy Policy explains what information we collect, how we use it, and your rights regarding that information.</p>
+    <p>By using Ultras, you agree to the practices described in this policy.</p>
+
+    <h2>2. Information We Collect</h2>
+    <p><strong style="color:#f0f0e8;">Account information</strong> — When you create an account, we collect your email address and a password, stored securely via Supabase Auth.</p>
+    <p><strong style="color:#f0f0e8;">Profile preferences</strong> — During onboarding, you select your favourite club, nation, and the competitions you follow. This determines your Fan or Rival status when you rate players.</p>
+    <p><strong style="color:#f0f0e8;">Ratings</strong> — When you rate a player, we store your numeric rating (1–10), the associated match and player identifiers, your user ID, and whether your rating counted as a Fan or Rival rating.</p>
+    <p><strong style="color:#f0f0e8;">Usage analytics</strong> — We use Mixpanel to collect anonymised usage data, including which screens you visit, which matches you interact with, and events like rating submissions and onboarding completion.</p>
+
+    <p><strong style="color:#f0f0e8;">We do not collect:</strong></p>
+    <ul>
+      <li>Your real name</li>
+      <li>Your location or GPS data</li>
+      <li>Your contacts or address book</li>
+      <li>Payment or financial information</li>
+    </ul>
+
+    <h2>3. How We Use Your Information</h2>
+    <p>We use your information to provide and operate Ultras, display aggregated Fan and Rival ratings after you submit your own, determine Fan vs. Rival status based on your selected club, and analyse usage patterns to improve the product.</p>
+    <p>We do not sell your personal information. We do not use it for advertising.</p>
+
+    <h2>4. How We Share Your Information</h2>
+    <p>Your individual rating is never shown to other users. What others see is the average across all Fans and all Rivals — your specific score is never attributed to you.</p>
+    <p>We share data only with the following service providers:</p>
+    <table>
+      <tr><th>Provider</th><th>Purpose</th><th>Privacy Policy</th></tr>
+      <tr>
+        <td>Supabase</td>
+        <td>Database and authentication</td>
+        <td><a href="https://supabase.com/privacy">supabase.com/privacy</a></td>
+      </tr>
+      <tr>
+        <td>Mixpanel</td>
+        <td>Usage analytics</td>
+        <td><a href="https://mixpanel.com/legal/privacy-policy">mixpanel.com/legal/privacy-policy</a></td>
+      </tr>
+      <tr>
+        <td>API-Football</td>
+        <td>Match and player data (read-only)</td>
+        <td><a href="https://api-sports.io">api-sports.io</a></td>
+      </tr>
+    </table>
+
+    <h2>5. Data Retention</h2>
+    <p>Account data is retained for as long as your account is active. You can request deletion at any time. Ratings are permanent once submitted — they form part of aggregated community data. Analytics data is retained per Mixpanel's standard policies.</p>
+
+    <h2>6. Data Security</h2>
+    <p>Passwords are never stored in plain text — authentication is handled by Supabase Auth. All data is transmitted over HTTPS. Database access is restricted by Supabase Row Level Security policies.</p>
+
+    <h2>7. Children's Privacy</h2>
+    <p>Ultras is not directed at children under 13 (or under 16 in the EU). We do not knowingly collect personal information from children. If you believe a child has provided us with information, contact us and we will delete it.</p>
+
+    <h2>8. Your Rights</h2>
+    <p>Depending on where you live, you may have the right to access, delete, or correct the personal data we hold about you. To exercise any of these rights, contact us at <a href="mailto:abdoubeshoy@gmail.com">abdoubeshoy@gmail.com</a>.</p>
+
+    <h2>9. Changes to This Policy</h2>
+    <p>We may update this policy from time to time. When we do, we will update the date at the top of this page. Continued use of the app after changes are posted constitutes acceptance of the updated policy.</p>
+
+    <h2>10. Contact</h2>
+    <p>Email: <a href="mailto:abdoubeshoy@gmail.com">abdoubeshoy@gmail.com</a></p>
+
+    <hr class="divider" />
+    <p style="font-size:12px; color:#6b7a6b; letter-spacing:1px;">© 2026 ULTRAS</p>
+  </div>
+</body>
+</html>

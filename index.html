@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ultras — Rate Players. Fan or Rival.</title>
+  <meta name="description" content="The football rating app where your club decides your side. Rate players 1–10. See how fans and rivals judge the same performance." />
+  <meta property="og:title" content="Ultras — Rate Players. Fan or Rival." />
+  <meta property="og:description" content="Your club decides your side. Rate players. See the gap." />
+  <meta property="og:image" content="https://beshoyabdou17.github.io/ultras-app/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0f0a;
+      --surface: #111a11;
+      --border: #1e2e1e;
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --white: #f0f0e8;
+      --muted: #6b7a6b;
+      --green-dark: #1a3a1a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 24px 64px;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,168,76,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(201,168,76,0.4);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--gold);
+      margin-bottom: 32px;
+      text-transform: uppercase;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .wordmark {
+      font-size: clamp(64px, 18vw, 140px);
+      font-weight: 900;
+      letter-spacing: -2px;
+      color: var(--white);
+      line-height: 0.9;
+      margin-bottom: 24px;
+    }
+
+    .wordmark span {
+      color: var(--gold);
+    }
+
+    .tagline {
+      font-size: clamp(16px, 4vw, 22px);
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .sub {
+      font-size: clamp(14px, 3vw, 17px);
+      color: var(--muted);
+      max-width: 480px;
+      line-height: 1.6;
+      margin-bottom: 52px;
+    }
+
+    /* ── FORM ── */
+    .form-wrap {
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .form-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--muted);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--surface);
+      transition: border-color 0.2s;
+    }
+
+    .form-row:focus-within {
+      border-color: var(--gold);
+    }
+
+    .form-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      padding: 16px 20px;
+      font-size: 15px;
+      color: var(--white);
+      font-family: inherit;
+    }
+
+    .form-input::placeholder { color: var(--muted); }
+
+    .form-btn {
+      background: var(--gold);
+      border: none;
+      padding: 16px 24px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--bg);
+      cursor: pointer;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: background 0.15s;
+      font-family: inherit;
+    }
+
+    .form-btn:hover { background: var(--gold-light); }
+
+    .form-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    /* ── STATS ROW ── */
+    .stats {
+      display: flex;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin: 80px auto 0;
+      max-width: 640px;
+    }
+
+    .stat {
+      flex: 1;
+      background: var(--surface);
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: -1px;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .section {
+      padding: 100px 24px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: clamp(28px, 6vw, 44px);
+      font-weight: 900;
+      letter-spacing: -1px;
+      text-align: center;
+      margin-bottom: 60px;
+      line-height: 1.1;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 28px;
+    }
+
+    .step-num {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 2px;
+      min-width: 32px;
+      padding-top: 3px;
+    }
+
+    .step-body h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .step-body p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── VS CARD ── */
+    .vs-section {
+      padding: 0 24px 100px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .vs-card {
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .vs-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .vs-header p {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .vs-header h3 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: 1px;
+    }
+
+    .vs-row {
+      display: flex;
+    }
+
+    .vs-half {
+      flex: 1;
+      padding: 32px 20px;
+      text-align: center;
+      border-right: 1px solid var(--border);
+    }
+
+    .vs-half:last-child { border-right: none; }
+
+    .vs-side {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: 3px;
+      margin-bottom: 12px;
+    }
+
+    .vs-score {
+      font-size: 64px;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .vs-count {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    .vs-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 1px;
+      position: relative;
+    }
+
+    .vs-word {
+      position: absolute;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 2px;
+      background: var(--surface);
+      padding: 4px 0;
+    }
+
+    .vs-footer {
+      border-top: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .vs-footer-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 2px;
+    }
+
+    .vs-gap {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    /* ── BOTTOM CTA ── */
+    .cta-section {
+      padding: 80px 24px 120px;
+      text-align: center;
+    }
+
+    .cta-section h2 {
+      font-size: clamp(28px, 6vw, 48px);
+      font-weight: 900;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+    }
+
+    .cta-section p {
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 40px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    footer p {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    footer a {
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+
+    footer a:hover { color: var(--gold); }
+
+    /* ── MOBILE ── */
+    @media (max-width: 480px) {
+      .stats { flex-direction: column; gap: 0; }
+      .vs-score { font-size: 48px; }
+      footer { flex-direction: column; gap: 12px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="badge">
+      <span class="badge-dot"></span>
+      Coming soon
+    </div>
+
+    <h1 class="wordmark">ULT<span>R</span>AS</h1>
+    <p class="tagline">Rate Players. Fan or Rival.</p>
+    <p class="sub">Your club decides your side. Rate any player 1–10 after the final whistle. Then see how fans and rivals judged the same performance.</p>
+
+    <div class="form-wrap">
+      <label class="form-label" for="email-input">Get early access</label>
+      <form id="mc-form-1" action="https://gmail.us5.list-manage.com/subscribe/post?u=1fefd4a52b8a63bec2ab7743c&amp;id=1c6ef14a18&amp;f_id=0091f0e0f0" method="post" target="hidden_iframe" onsubmit="handleSubmit(event,'mc-form-1','note-1')">
+        <div class="form-row">
+          <input
+            id="email-input"
+            name="EMAIL"
+            class="form-input"
+            type="email"
+            placeholder="your@email.com"
+            autocomplete="email"
+            required
+          />
+          <!-- Mailchimp anti-bot field -->
+          <div style="position:absolute;left:-5000px" aria-hidden="true">
+            <input type="text" name="b_1fefd4a52b8a63bec2ab7743c_1c6ef14a18" tabindex="-1" value="">
+          </div>
+          <button type="submit" class="form-btn">NOTIFY ME</button>
+        </div>
+      </form>
+      <p class="form-note" id="note-1">No spam. One email when we launch.</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num">20+</div>
+        <div class="stat-label">Competitions</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">1–10</div>
+        <div class="stat-label">Your Verdict</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">Fan</div>
+        <div class="stat-label">vs Rival</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section">
+    <p class="section-label">How it works</p>
+    <h2 class="section-title">Three steps.<br/>One verdict.</h2>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">01</span>
+        <div class="step-body">
+          <h3>Pick your club</h3>
+          <p>Your favourite club is set once during onboarding. It determines whether your rating counts as a Fan or a Rival for every player in every match — forever.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">02</span>
+        <div class="step-body">
+          <h3>Rate blind</h3>
+          <p>Open any finished match. Tap a player. Give them a score from 1 to 10. You can't see anyone else's rating until you've submitted yours. Once submitted, it's locked. No take-backs.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">03</span>
+        <div class="step-body">
+          <h3>See the gap</h3>
+          <p>Fan average. Rival average. The difference between them is the whole point. Sometimes they agree. Often they don't. That gap is football.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VS CARD EXAMPLE -->
+  <div class="vs-section">
+    <div class="vs-card">
+      <div class="vs-header">
+        <p>The Verdict Is In</p>
+        <h3>VINÍCIUS JR.</h3>
+      </div>
+      <div class="vs-row">
+        <div class="vs-half">
+          <div class="vs-side">FANS</div>
+          <div class="vs-score" style="color: #5cb85c;">9.1</div>
+          <div class="vs-count">2,847 RATERS</div>
+        </div>
+        <div class="vs-divider">
+          <span class="vs-word">VS</span>
+        </div>
+        <div class="vs-half">
+          <div class="vs-side">RIVALS</div>
+          <div class="vs-score" style="color: #e09155;">5.8</div>
+          <div class="vs-count">1,203 RATERS</div>
+        </div>
+      </div>
+      <div class="vs-footer">
+        <span class="vs-footer-label">GAP</span>
+        <span class="vs-gap">3.3</span>
+        <span class="vs-footer-label">FANS RATE HIGHER</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM CTA -->
+  <section class="cta-section">
+    <h2>The UCL Final<br/>needs a verdict.</h2>
+    <p>Launching in time for the biggest match of the year.</p>
+    <div class="form-wrap" style="margin: 0 auto;">
+      <form id="mc-form-2" action="https://gmail.us5.list-manage.com/subscribe/post?u=1fefd4a52b8a63bec2ab7743c&amp;id=1c6ef14a18&amp;f_id=0091f0e0f0" method="post" target="hidden_iframe" onsubmit="handleSubmit(event,'mc-form-2','note-2')">
+        <div class="form-row">
+          <input
+            id="email-input-2"
+            name="EMAIL"
+            class="form-input"
+            type="email"
+            placeholder="your@email.com"
+            autocomplete="email"
+            required
+          />
+          <div style="position:absolute;left:-5000px" aria-hidden="true">
+            <input type="text" name="b_1fefd4a52b8a63bec2ab7743c_1c6ef14a18" tabindex="-1" value="">
+          </div>
+          <button type="submit" class="form-btn">JOIN WAITLIST</button>
+        </div>
+      </form>
+      <p class="form-note" id="note-2" style="margin-top:12px;text-align:center;"></p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 ULTRAS</p>
+    <a href="./privacy.html">Privacy Policy</a>
+  </footer>
+
+  <!-- Hidden iframe catches Mailchimp's response silently -->
+  <iframe name="hidden_iframe" id="hidden_iframe" style="display:none"></iframe>
+
+  <script>
+    function handleSubmit(e, formId, noteId) {
+      const form = document.getElementById(formId);
+      const note = document.getElementById(noteId);
+      const emailInput = form.querySelector('input[type="email"]');
+
+      if (!emailInput.value.trim() || !emailInput.value.includes('@')) {
+        emailInput.focus();
+        e.preventDefault();
+        return;
+      }
+
+      // Let the form submit to Mailchimp via hidden iframe, then show confirmation
+      setTimeout(function() {
+        note.textContent = "✓ You're on the list. We'll email you when we launch.";
+        note.style.color = '#5cb85c';
+        emailInput.value = '';
+        form.querySelector('button').disabled = true;
+        form.querySelector('button').style.opacity = '0.5';
+      }, 800);
+    }
+  </script>
+
+</body>
+</html>
