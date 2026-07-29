@@ -260,19 +260,16 @@
     }
 
     .steps {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
     }
 
     .step {
-      display: flex;
-      align-items: flex-start;
-      gap: 20px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 24px 28px;
+      padding: 28px 26px;
     }
 
     .step-num {
@@ -298,40 +295,56 @@
       line-height: 1.6;
     }
 
-    /* ── VS CARD ── */
-    .vs-section {
-      padding: 0 24px 100px;
-      max-width: 600px;
-      margin: 0 auto;
+    /* ── PHONE MOCKUP ── */
+    .phone-frame {
+      width: 260px;
+      margin: 56px auto 0;
+      border: 8px solid var(--border);
+      border-radius: 36px;
+      padding: 8px;
+      background: #05070505;
+      box-shadow: 0 50px 90px -30px rgba(0,0,0,0.7), 0 0 0 1px rgba(201,168,76,0.06);
     }
 
-    .vs-card {
-      border: 1px solid var(--border);
-      border-radius: 20px;
+    .phone-notch {
+      width: 70px;
+      height: 18px;
+      background: var(--border);
+      border-radius: 0 0 12px 12px;
+      margin: 0 auto 4px;
+    }
+
+    .phone-screen {
+      border-radius: 26px;
       overflow: hidden;
       background: var(--surface);
     }
 
+    /* ── VS CARD ── */
+    .vs-card {
+      background: var(--surface);
+    }
+
     .vs-header {
-      padding: 20px 24px;
+      padding: 16px 16px 14px;
       border-bottom: 1px solid var(--border);
       text-align: center;
     }
 
     .vs-header p {
-      font-size: 10px;
+      font-size: 9px;
       font-weight: 700;
-      letter-spacing: 3px;
+      letter-spacing: 2.5px;
       color: var(--gold);
       text-transform: uppercase;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .vs-header h3 {
-      font-size: 20px;
+      font-size: 15px;
       font-weight: 800;
       color: var(--white);
-      letter-spacing: 1px;
+      letter-spacing: 0.5px;
     }
 
     .vs-row {
@@ -340,7 +353,7 @@
 
     .vs-half {
       flex: 1;
-      padding: 32px 20px;
+      padding: 20px 8px;
       text-align: center;
       border-right: 1px solid var(--border);
     }
@@ -348,24 +361,24 @@
     .vs-half:last-child { border-right: none; }
 
     .vs-side {
-      font-size: 10px;
+      font-size: 9px;
       font-weight: 800;
       color: var(--muted);
-      letter-spacing: 3px;
-      margin-bottom: 12px;
-    }
-
-    .vs-score {
-      font-size: 64px;
-      font-weight: 900;
-      line-height: 1;
+      letter-spacing: 2px;
       margin-bottom: 8px;
     }
 
+    .vs-score {
+      font-size: 34px;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
     .vs-count {
-      font-size: 11px;
+      font-size: 9px;
       color: var(--muted);
-      letter-spacing: 1px;
+      letter-spacing: 0.5px;
     }
 
     .vs-divider {
@@ -388,21 +401,21 @@
 
     .vs-footer {
       border-top: 1px solid var(--border);
-      padding: 16px 24px;
+      padding: 12px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
     .vs-footer-label {
-      font-size: 10px;
+      font-size: 8px;
       font-weight: 700;
       color: var(--muted);
-      letter-spacing: 2px;
+      letter-spacing: 1.5px;
     }
 
     .vs-gap {
-      font-size: 20px;
+      font-size: 16px;
       font-weight: 800;
       color: var(--gold);
     }
@@ -453,9 +466,14 @@
     footer a:hover { color: var(--gold); }
 
     /* ── MOBILE ── */
+    @media (max-width: 640px) {
+      .steps { grid-template-columns: 1fr; }
+    }
+
     @media (max-width: 480px) {
       .stats { flex-direction: column; gap: 0; }
-      .vs-score { font-size: 48px; }
+      .phone-frame { width: 230px; }
+      .vs-score { font-size: 28px; }
       footer { flex-direction: column; gap: 12px; text-align: center; }
     }
   </style>
@@ -476,6 +494,39 @@
     <div class="form-wrap">
       <a href="https://apps.apple.com/app/id6761731087" class="app-store-btn">Download on the App Store</a>
       <p class="form-note">Free to rate. Coming soon to Android.</p>
+    </div>
+
+    <!-- PHONE MOCKUP: the core idea, shown, not just described -->
+    <div class="phone-frame">
+      <div class="phone-notch"></div>
+      <div class="phone-screen">
+        <div class="vs-card">
+          <div class="vs-header">
+            <p>The Verdict Is In</p>
+            <h3>VINÍCIUS JR.</h3>
+          </div>
+          <div class="vs-row">
+            <div class="vs-half">
+              <div class="vs-side">FANS</div>
+              <div class="vs-score" style="color: #5cb85c;">9.1</div>
+              <div class="vs-count">2,847 RATERS</div>
+            </div>
+            <div class="vs-divider">
+              <span class="vs-word">VS</span>
+            </div>
+            <div class="vs-half">
+              <div class="vs-side">RIVALS</div>
+              <div class="vs-score" style="color: #e09155;">5.8</div>
+              <div class="vs-count">1,203 RATERS</div>
+            </div>
+          </div>
+          <div class="vs-footer">
+            <span class="vs-footer-label">GAP</span>
+            <span class="vs-gap">3.3</span>
+            <span class="vs-footer-label">FANS RATE HIGHER</span>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="stats">
@@ -519,42 +570,12 @@
       </div>
       <div class="step">
         <div class="step-body">
-          <h3>World Cup 2026</h3>
-          <p>Full coverage, from the group stage to the final.</p>
+          <h3>2026 to 2027 Season</h3>
+          <p>Every league, every matchday, ready for you to rate as the new season kicks off.</p>
         </div>
       </div>
     </div>
   </section>
-
-  <!-- VS CARD EXAMPLE -->
-  <div class="vs-section">
-    <div class="vs-card">
-      <div class="vs-header">
-        <p>The Verdict Is In</p>
-        <h3>VINÍCIUS JR.</h3>
-      </div>
-      <div class="vs-row">
-        <div class="vs-half">
-          <div class="vs-side">FANS</div>
-          <div class="vs-score" style="color: #5cb85c;">9.1</div>
-          <div class="vs-count">2,847 RATERS</div>
-        </div>
-        <div class="vs-divider">
-          <span class="vs-word">VS</span>
-        </div>
-        <div class="vs-half">
-          <div class="vs-side">RIVALS</div>
-          <div class="vs-score" style="color: #e09155;">5.8</div>
-          <div class="vs-count">1,203 RATERS</div>
-        </div>
-      </div>
-      <div class="vs-footer">
-        <span class="vs-footer-label">GAP</span>
-        <span class="vs-gap">3.3</span>
-        <span class="vs-footer-label">FANS RATE HIGHER</span>
-      </div>
-    </div>
-  </div>
 
   <!-- BOTTOM CTA -->
   <section class="cta-section">
