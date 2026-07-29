@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ultras — Rate Players. Fan or Rival.</title>
-  <meta name="description" content="The football rating app where your club decides your side. Rate players 1–10. See how fans and rivals judge the same performance." />
-  <meta property="og:title" content="Ultras — Rate Players. Fan or Rival." />
+  <title>Ultras: Rate Players. Fan or Rival.</title>
+  <meta name="description" content="The football rating app where your club decides your side. Rate players 1 to 10. See how fans and rivals judge the same performance." />
+  <meta property="og:title" content="Ultras: Rate Players. Fan or Rival." />
   <meta property="og:description" content="Your club decides your side. Rate players. See the gap." />
   <meta property="og:image" content="https://beshoyabdou17.github.io/ultras-app/og.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -170,6 +170,26 @@
     }
 
     .form-btn:hover { background: var(--gold-light); }
+
+    .app-store-btn {
+      display: block;
+      width: 100%;
+      background: var(--gold);
+      border: none;
+      border-radius: 14px;
+      padding: 18px 24px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--bg);
+      text-transform: uppercase;
+      text-align: center;
+      text-decoration: none;
+      transition: background 0.15s;
+      font-family: inherit;
+    }
+
+    .app-store-btn:hover { background: var(--gold-light); }
 
     .form-note {
       font-size: 12px;
@@ -446,34 +466,16 @@
   <section class="hero">
     <div class="badge">
       <span class="badge-dot"></span>
-      Coming soon
+      Available now
     </div>
 
     <h1 class="wordmark">ULT<span>R</span>AS</h1>
     <p class="tagline">Rate Players. Fan or Rival.</p>
-    <p class="sub">Your club decides your side. Rate any player 1–10 after the final whistle. Then see how fans and rivals judged the same performance.</p>
+    <p class="sub">Your club decides your side. Rate any player after the final whistle, then see how fans and rivals judged the same performance.</p>
 
     <div class="form-wrap">
-      <label class="form-label" for="email-input">Get early access</label>
-      <form id="mc-form-1" action="https://gmail.us5.list-manage.com/subscribe/post?u=1fefd4a52b8a63bec2ab7743c&amp;id=1c6ef14a18&amp;f_id=0091f0e0f0" method="post" target="hidden_iframe" onsubmit="handleSubmit(event,'mc-form-1','note-1')">
-        <div class="form-row">
-          <input
-            id="email-input"
-            name="EMAIL"
-            class="form-input"
-            type="email"
-            placeholder="your@email.com"
-            autocomplete="email"
-            required
-          />
-          <!-- Mailchimp anti-bot field -->
-          <div style="position:absolute;left:-5000px" aria-hidden="true">
-            <input type="text" name="b_1fefd4a52b8a63bec2ab7743c_1c6ef14a18" tabindex="-1" value="">
-          </div>
-          <button type="submit" class="form-btn">NOTIFY ME</button>
-        </div>
-      </form>
-      <p class="form-note" id="note-1">No spam. One email when we launch.</p>
+      <a href="https://apps.apple.com/app/id6761731087" class="app-store-btn">Download on the App Store</a>
+      <p class="form-note">Free to rate. Coming soon to Android.</p>
     </div>
 
     <div class="stats">
@@ -482,7 +484,7 @@
         <div class="stat-label">Competitions</div>
       </div>
       <div class="stat">
-        <div class="stat-num">1–10</div>
+        <div class="stat-num">1 to 10</div>
         <div class="stat-label">Your Verdict</div>
       </div>
       <div class="stat">
@@ -492,30 +494,33 @@
     </div>
   </section>
 
-  <!-- HOW IT WORKS -->
+  <!-- FEATURES -->
   <section class="section">
-    <p class="section-label">How it works</p>
-    <h2 class="section-title">Three steps.<br/>One verdict.</h2>
+    <p class="section-label">What you get</p>
+    <h2 class="section-title">Every rating.<br/>Every angle.</h2>
     <div class="steps">
       <div class="step">
-        <span class="step-num">01</span>
         <div class="step-body">
-          <h3>Pick your club</h3>
-          <p>Your favourite club is set once during onboarding. It determines whether your rating counts as a Fan or a Rival for every player in every match — forever.</p>
+          <h3>Fan vs Rival</h3>
+          <p>Your club decides your side. See how fans and rivals judged the same player, every match.</p>
         </div>
       </div>
       <div class="step">
-        <span class="step-num">02</span>
         <div class="step-body">
-          <h3>Rate blind</h3>
-          <p>Open any finished match. Tap a player. Give them a score from 1 to 10. You can't see anyone else's rating until you've submitted yours. Once submitted, it's locked. No take-backs.</p>
+          <h3>Your Diary</h3>
+          <p>Every rating you've made, plus insights like Most Improved, Underrated, and your rating trend over time.</p>
         </div>
       </div>
       <div class="step">
-        <span class="step-num">03</span>
         <div class="step-body">
-          <h3>See the gap</h3>
-          <p>Fan average. Rival average. The difference between them is the whole point. Sometimes they agree. Often they don't. That gap is football.</p>
+          <h3>Best XI</h3>
+          <p>Your top eleven, built entirely from your own ratings.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-body">
+          <h3>World Cup 2026</h3>
+          <p>Full coverage, from the group stage to the final.</p>
         </div>
       </div>
     </div>
@@ -553,61 +558,22 @@
 
   <!-- BOTTOM CTA -->
   <section class="cta-section">
-    <h2>The UCL Final<br/>needs a verdict.</h2>
-    <p>Launching in time for the biggest match of the year.</p>
+    <h2>Every match needs a verdict.</h2>
+    <p>Free to rate. Coming soon to Android.</p>
     <div class="form-wrap" style="margin: 0 auto;">
-      <form id="mc-form-2" action="https://gmail.us5.list-manage.com/subscribe/post?u=1fefd4a52b8a63bec2ab7743c&amp;id=1c6ef14a18&amp;f_id=0091f0e0f0" method="post" target="hidden_iframe" onsubmit="handleSubmit(event,'mc-form-2','note-2')">
-        <div class="form-row">
-          <input
-            id="email-input-2"
-            name="EMAIL"
-            class="form-input"
-            type="email"
-            placeholder="your@email.com"
-            autocomplete="email"
-            required
-          />
-          <div style="position:absolute;left:-5000px" aria-hidden="true">
-            <input type="text" name="b_1fefd4a52b8a63bec2ab7743c_1c6ef14a18" tabindex="-1" value="">
-          </div>
-          <button type="submit" class="form-btn">JOIN WAITLIST</button>
-        </div>
-      </form>
-      <p class="form-note" id="note-2" style="margin-top:12px;text-align:center;"></p>
+      <a href="https://apps.apple.com/app/id6761731087" class="app-store-btn">Download on the App Store</a>
     </div>
   </section>
 
   <!-- FOOTER -->
   <footer>
     <p>© 2026 ULTRAS</p>
-    <a href="./privacy.html">Privacy Policy</a>
+    <div style="display:flex; gap:20px;">
+      <a href="./terms.html">Terms</a>
+      <a href="./privacy.html">Privacy</a>
+      <a href="./support.html">Support</a>
+    </div>
   </footer>
-
-  <!-- Hidden iframe catches Mailchimp's response silently -->
-  <iframe name="hidden_iframe" id="hidden_iframe" style="display:none"></iframe>
-
-  <script>
-    function handleSubmit(e, formId, noteId) {
-      const form = document.getElementById(formId);
-      const note = document.getElementById(noteId);
-      const emailInput = form.querySelector('input[type="email"]');
-
-      if (!emailInput.value.trim() || !emailInput.value.includes('@')) {
-        emailInput.focus();
-        e.preventDefault();
-        return;
-      }
-
-      // Let the form submit to Mailchimp via hidden iframe, then show confirmation
-      setTimeout(function() {
-        note.textContent = "✓ You're on the list. We'll email you when we launch.";
-        note.style.color = '#5cb85c';
-        emailInput.value = '';
-        form.querySelector('button').disabled = true;
-        form.querySelector('button').style.opacity = '0.5';
-      }, 800);
-    }
-  </script>
 
 </body>
 </html>
